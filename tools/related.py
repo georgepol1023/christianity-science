@@ -32,6 +32,7 @@ MIN_SCORE_BB = 0.15       # two broadcasts: a higher bar (one shared word like �
 # hidden on both sides (A no longer lists B, and B no longer lists A).
 NOT_RELATED = {
     "2026_10_29": {"column/2206.htm", "column/2210.htm"},   # Wellness: the gender-roles articles only share «διαφορετικ-»
+    "2026_11_26": {"material/Omofylofilia.htm"},           # Άνοια, Αλτσχάιμερ: only «φως» in common with the homosexuality page
 }
 
 # Links the word-matching misses but that are related, added by hand (same item keys as NOT_RELATED, also symmetric).
