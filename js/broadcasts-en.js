@@ -5,6 +5,7 @@
  * A broadcast without an English title is shown with its Greek title.
  */
 window.BROADCAST_TITLES_EN = {
+  "2026-11-26": "Dementia, Alzheimer's disease - Light and Hope",
   "2026-11-12": "Enraged generation",
   "2026-10-29": "Wellness and alternative spirituality",
   "2026-10-15": "World mental health day",
