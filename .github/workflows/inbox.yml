@@ -6,7 +6,10 @@ name: Publish from the upload page and email
 
 on:
   schedule:
-    - cron: "17 5 * * *"     # every day 05:17 UTC (08:17 Greek summer time, 07:17 winter)
+    # every day at 22:10 UK time. Cron only knows UTC, so both times are listed and the `when` job keeps the one
+    # that is 22:10 in London that day (21:10 UTC in British summer time, 22:10 UTC in winter)
+    - cron: "10 21 * * *"
+    - cron: "10 22 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -41,7 +44,24 @@ env:
   ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # optional: a suggested title when the file names cannot be read
 
 jobs:
+  when:                   # on a schedule, go on only for the cron that is 22:10 in London today (started by hand: always)
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.uk.outputs.go }}
+    steps:
+      - id: uk
+        env:
+          CRON: ${{ github.event.schedule }}
+        run: |
+          # the UTC hour that is 22:00 in London today: 22 minus the London offset from UTC
+          off=$(TZ=Europe/London date +%z)            # +0000 in winter, +0100 in summer
+          want="10 $(( 22 - 10#${off:1:2} )) * * *"
+          if [ -z "$CRON" ] || [ "$CRON" = "$want" ]; then echo go=1 >> "$GITHUB_OUTPUT"; fi
+          echo "schedule: '${CRON}', today's 22:10 UK cron: '${want}'"
+
   publish:
+    needs: when
+    if: needs.when.outputs.go == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

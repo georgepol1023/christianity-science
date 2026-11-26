@@ -104,7 +104,7 @@ If a step fails, the setup stops and says what to do. Running it again picks up 
 
 ## Recordings by email
 
-Once a day (05:17 UTC), the publishing robot reads `science@christianity.gr` (`tools/mailwatch.py`).
+Once a day (22:10 UK time), the publishing robot reads `science@christianity.gr` (`tools/mailwatch.py`).
 
 - **Read-only.** The mailbox is opened in read-only mode, so the server itself refuses any change: nothing
   is marked as read, moved or deleted.
