@@ -56,12 +56,12 @@ jobs:
           # the UTC hour that is 22:00 in London today: 22 minus the London offset from UTC
           off=$(TZ=Europe/London date +%z)            # +0000 in winter, +0100 in summer
           want="10 $(( 22 - 10#${off:1:2} )) * * *"
-          if [ -z "$CRON" ] || [ "$CRON" = "$want" ]; then echo go=1 >> "$GITHUB_OUTPUT"; fi
+          if [ -z "$CRON" ] || [ "$CRON" = "$want" ]; then echo go=publish >> "$GITHUB_OUTPUT"; fi
           echo "schedule: '${CRON}', today's 22:10 UK cron: '${want}'"
 
   publish:
     needs: when
-    if: needs.when.outputs.go == '1'
+    if: needs.when.outputs.go == 'publish'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
